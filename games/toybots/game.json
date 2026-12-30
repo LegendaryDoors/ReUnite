@@ -1,0 +1,35 @@
+{
+  "about": "Nicktoons: Attack of the Toybots for the tools (tools/games.py): the disc's boot executable and its SHA-256 (the recompiled code comes from exactly this file), the Ghidra project's names, and the function map's hand-checked exceptions (tools/ghidra_functions.py; addresses as hex strings, each with its reason).",
+  "title": "Nicktoons: Attack of the Toybots (USA)",
+  "elf": "SLUS_216.05",
+  "sha256": "9bc6fae649e0122aae2d6fedab0fcd734d92933b8d53083a1db00a5baa81f8ec",
+  "ghidra": {"project": "toybots", "program": "SLUS_216.05"},
+  "function_map": {
+    "bad_starts": {
+      "0x180010": "an epilogue fragment (addiu sp,sp,0x20) after a jr ra; a data word equals it (Volcano's own 0x180010)",
+      "0x251478": "a case label of the switch at 0x251408 (table 0x398BB0), which nothing calls",
+      "0x2514CC": "a case label of the switch at 0x251408 (table 0x398BB0), which nothing calls",
+      "0x251504": "a case label of the switch at 0x251408 (table 0x398BB0), which nothing calls"
+    },
+    "kept_starts": {},
+    "extra_starts": {},
+    "pointer_tables": {
+      "0x36A34C": "constructor list (382 entries), walked by 0x19FBA8 (Volcano's 0x1C5468)",
+      "0x36A94C": "destructor list (340 entries), after the constructor list, in the same format"
+    },
+    "expected_starts": {
+      "0x100008": "entry",
+      "0x10F2D0": "main",
+      "0x290E10": "IOP bring-up",
+      "0x291720": "application main loop",
+      "0x27EA38": "renderer create (installs the interrupt handlers)",
+      "0x27F648": "vblank flip handler",
+      "0x27F750": "GS interrupt handler of the renderer",
+      "0x27F7A0": "DMA channel 1 handler of the renderer",
+      "0x28A228": "GS interrupt handler passed to AddIntcHandler2 at 0x2888A0 (created in Ghidra)",
+      "0x28E3E8": "vblank Count accumulator passed to AddIntcHandler at 0x28E240 (created in Ghidra)",
+      "0x28E2D0": "game timer update",
+      "0x101788": "MPEG callback (jr ra; li v0,1) passed to sceMpegAddCallback at 0x100A64 (created in Ghidra)"
+    }
+  }
+}

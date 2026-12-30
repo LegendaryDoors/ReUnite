@@ -1,0 +1,30 @@
+{
+  "about": "SpongeBob SquarePants featuring Nicktoons: Globs of Doom for the tools (tools/games.py): the disc's boot executable and its SHA-256 (the recompiled code comes from exactly this file), the Ghidra project's names, the EE code's ranges in its one CodeWarrior section, and the function map's hand-checked exceptions (tools/ghidra_functions.py; addresses as hex strings, each with its reason).",
+  "title": "Nickelodeon SpongeBob SquarePants featuring Nicktoons: Globs of Doom (USA)",
+  "elf": "SLUS_218.18",
+  "sha256": "7781c7e8726fc1f6f4c8819811f37af7ab97031876f33dd1ca3b8294932a5a3d",
+  "ghidra": {"project": "globs", "program": "SLUS_218.18"},
+  "code_ranges": {
+    "0x100000-0x378100": "crt0, the game, Sony's and CodeWarrior's libraries and libgcc (its fptodp ends at 0x378100); after it VU microcode (0x378100 to about 0x385AC0, Toybots' .vutext), data (vtables at 0x3866B0-0x386E4C), zeros, then libkernel's data with its kernel-mode TLB code (0x389000-0x38A800, copied into the kernel: Toybots keeps the same bytes in .data)",
+    "0x3AE880-0x3BD228": "the static initialisers, called only through the begin/end list at 0x3BD230 by __initialize_cpp_rts"
+  },
+  "function_map": {
+    "bad_starts": {},
+    "kept_starts": {
+      "0x34ACA0": "sceSifInitRpc (Unite's scanner hash, 13 callers); the word before is a lone jr ra at 0x34AC9C after sceSifWriteBackDCache's own jr ra; nop, in no function and referred to by nothing (Volcano's 0x1C0D18)"
+    },
+    "extra_starts": {},
+    "pointer_tables": {
+      "0x3BD230-0x3BD79C": "the static initialisers' list (347 entries, no count), given to __initialize_cpp_rts 0x344E00 as begin and end by 0x100240, main's first call"
+    },
+    "expected_starts": {
+      "0x100008": "entry",
+      "0x110A30": "main",
+      "0x100240": "main's first call: the static initialisers' list to __initialize_cpp_rts",
+      "0x344E00": "__initialize_cpp_rts (CodeWarrior's runtime): calls every static initialiser",
+      "0x344DD0": "__register_global_object: each static initialiser registers its object's destructor",
+      "0x351A58": "_InitSys, called by crt0",
+      "0x351E58": "Exit, called by crt0 after main"
+    }
+  }
+}

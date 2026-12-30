@@ -1,0 +1,23 @@
+# Game data never goes in the repository: bring your own disc (only the README of each folder is tracked).
+/game/*
+!/game/README.md
+/textures/*
+!/textures/README.md
+*.iso
+SLUS_*
+/memcards/
+# Screenshots of the game (its imagery).
+/screenshots/
+# Build output, recompiled game code, benchmark savestates and runs.
+/build/
+/generated/
+/bench/
+*.log
+__pycache__/
+*.pyc
+.vs/
+imgui.ini
+# Third-party tool binaries.
+/tools/sce-symbol-scanner/*.jar
+# PS Vita GPU modules from upstream PS2Recomp (Sony/PowerVR binaries).
+/runtime/ps2xRuntime/vita/module/*.suprx

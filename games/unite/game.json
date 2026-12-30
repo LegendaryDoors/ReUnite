@@ -1,0 +1,29 @@
+{
+  "about": "Nicktoons Unite! for the tools (tools/games.py): the disc's boot executable and its SHA-256 (the recompiled code comes from exactly this file), the Ghidra project's names, and the function map's hand-checked exceptions (tools/ghidra_functions.py; addresses as hex strings, each with its reason).",
+  "title": "Nicktoons Unite! (USA)",
+  "elf": "SLUS_212.84",
+  "sha256": "709358a4650ad40b0ba1102bda09ced1f81f1b7e6bd078056b0b2ca412a4f9c1",
+  "ghidra": {"project": "nicktoons", "program": "SLUS_212.84"},
+  "function_map": {
+    "bad_starts": {},
+    "kept_starts": {},
+    "extra_starts": {
+      "0x101778": "MPEG callback (jr ra; li v0,1) passed to sceMpegAddCallback at 0x100A64",
+      "0x395B30": "VBLANK_S handler (CPU-time accumulator) passed to AddIntcHandler at 0x395A28",
+      "0x3BFAC8": "GS interrupt handler passed to AddIntcHandler2 at 0x3B89E0"
+    },
+    "pointer_tables": {
+      "0x4318E0": "constructor list, walked by the libgcc code at 0x344BE8 (28 _GLOBAL_$I$ stubs have no Ghidra function)",
+      "0x4321BC": "destructor list, walked at 0x344C58 (1 stub has no Ghidra function)"
+    },
+    "expected_starts": {
+      "0x100008": "entry",
+      "0x3A0250": "engine thread wrapper",
+      "0x3B7830": "vblank flip handler",
+      "0x395B30": "vblank CPU-time handler",
+      "0x395AB0": "timer update (0x395AC8 is an instruction inside it)",
+      "0x3B7DE8": "InitGS",
+      "0x3A1168": "IOP bring-up"
+    }
+  }
+}

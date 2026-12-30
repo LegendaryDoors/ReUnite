@@ -1,0 +1,3 @@
+# PCSX2 finds a cached shader by its source text, line ends included: the shader caches in games/*/shadercache were made
+# from these files with Windows line ends.
+/thirdparty/pcsx2-gs/resources/shaders/** text eol=crlf

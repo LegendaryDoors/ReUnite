@@ -1,0 +1,40 @@
+{
+  "about": "Nicktoons: Battle for Volcano Island for the tools (tools/games.py): the disc's boot executable and its SHA-256 (the recompiled code comes from exactly this file), the Ghidra project's names, and the function map's hand-checked exceptions (tools/ghidra_functions.py; addresses as hex strings, each with its reason).",
+  "title": "Nicktoons: Battle for Volcano Island (USA)",
+  "elf": "SLUS_214.69",
+  "sha256": "87ab8d7ce9339f78bfe48c19d1a6ac5a246dd310fa5cff43c86728b8f233b236",
+  "ghidra": {"project": "volcano", "program": "SLUS_214.69"},
+  "function_map": {
+    "bad_starts": {
+      "0x100000": "the ELF's zero word before the entry; a data word equals it",
+      "0x180010": "an epilogue's jr ra; a data word equals it",
+      "0x1FE000": "in the middle of a calculation; a data word equals it",
+      "0x200064": "a delay slot; data words equal it",
+      "0x200070": "a branch inside the function at 0x200068; a data word equals it",
+      "0x200074": "a delay slot; data words equal it",
+      "0x228168": "in the middle of a calculation; a data word equals it",
+      "0x250020": "in the middle of a calculation; data words equal it"
+    },
+    "kept_starts": {
+      "0x1C0D18": "sceSifInitRpc; the word before is a lone jr ra at 0x1C0D14 after sceSifWriteBackDCache's own jr ra; nop, in no function and referred to by nothing"
+    },
+    "extra_starts": {
+      "0x101778": "MPEG callback (jr ra; li v0,1) passed to sceMpegAddCallback at 0x100A64 (Unite's code and address)",
+      "0x2984C8": "GS interrupt handler passed to AddIntcHandler2 at 0x291168"
+    },
+    "pointer_tables": {
+      "0x2FE560": "constructor list, walked by 0x1C5468 (Unite's 0x344BE8), called once from main through 0x1C5518",
+      "0x2FEA8C": "destructor list, after the constructor list, in the same format"
+    },
+    "expected_starts": {
+      "0x100008": "entry",
+      "0x10F270": "main",
+      "0x27A238": "engine thread wrapper",
+      "0x28FFA0": "vblank flip handler",
+      "0x271028": "vblank CPU-time handler",
+      "0x270FA8": "timer update",
+      "0x290550": "InitGS",
+      "0x27B060": "IOP bring-up"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# ps2_recomp config for Nicktoons: Battle for Volcano Island (USA, SLUS-21469), as games/unite/recomp/unite.toml.
+# tools/generate.py --game volcano stages a copy with absolute paths: input = build/volcano/SLUS_214.69 (extracted from
+# your disc), output = generated/volcano, ghidra_output relative to this folder.
+[general]
+input = "../../../build/volcano/SLUS_214.69"
+output = "../../../generated/volcano"
+single_file_output = false
+output_worker_threads = 8
+# Function map exported from the game's Ghidra project (tools/ghidra_functions.py --game volcano): Ghidra's function
+# starts, SDK functions included, delay-slot starts dropped, each End cut at the next start.
+ghidra_output = "volcano_functions.csv"
+# Keep the recompiler's own discoveries as well (functions only reachable through pointers that Ghidra missed).
+ghidra_map_merge = true
+patch_syscalls = false
+patch_cop0 = false
+patch_cache = false
+# The ELF has no symbols. SDK functions (volcano_sdk.csv) get bound to runtime handlers by address at start-up, so
+# nothing is stubbed by name here.
+auto_stub_by_name = false
+# Tail jumps go through the dispatch table, so replacing a function at run time also catches those callers.
+direct_tail_calls = false
+skip = []
+stubs = []
+
+# No instruction patches. Unite's FMOD sleep fix (games/unite/recomp/unite.toml) is not needed here: this FMOD build's
+# millisecond sleep (0x2AC7D0) never calls ReleaseAlarm, and nothing in the game does.
+[patches]
+instructions = []

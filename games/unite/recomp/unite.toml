@@ -1,0 +1,37 @@
+# ps2_recomp config for Nicktoons Unite! (USA, SLUS-21284). Modelled on urban-reign-recomp's recomp/urban.toml.
+# tools/generate.py stages a copy with absolute paths: input = build/unite/SLUS_212.84 (extracted from your disc),
+# output = generated/unite, ghidra_output relative to this folder.
+[general]
+input = "../../../build/unite/SLUS_212.84"
+output = "../../../generated/unite"
+single_file_output = false
+output_worker_threads = 8
+# Function map exported from our Ghidra project (tools/ghidra_functions.py): Ghidra's function starts, SDK functions
+# included, delay-slot starts dropped, each End cut at the next start.
+ghidra_output = "unite_functions.csv"
+# Keep the recompiler's own discoveries as well (functions only reachable through pointers that Ghidra missed).
+ghidra_map_merge = true
+patch_syscalls = false
+patch_cop0 = false
+patch_cache = false
+# The ELF has no symbols. SDK functions (recomp/nicktoons_sdk.csv) get bound to runtime handlers by address at
+# start-up, as UR does, so nothing is stubbed by name here.
+auto_stub_by_name = false
+# Tail jumps go through the dispatch table, so replacing a function at run time also catches those callers.
+direct_tail_calls = false
+skip = []
+stubs = []
+
+# Game fixes: instructions replaced before translation.
+[patches]
+instructions = [
+    # FMOD's millisecond sleep sub_003D3F50 = CreateSema, SetAlarm(ms x 15.69, 0x3D3F28 -> iSignalSema), WaitSema,
+    # DeleteSema, then ReleaseAlarm(id) at 0x3D3FEC. Only the alarm's callback signals that new semaphore, and the
+    # kernel unlinks a firing alarm and frees its id before calling back, so when WaitSema returns the id is no
+    # longer this sleep's: the ReleaseAlarm either finds nothing (-1) or removes an alarm another thread has just
+    # been given the same id for. That second case froze the game when saving at Goddard: the main
+    # thread's 1 ms sleep in sub_003D2BC8 (playing a sound) fired, the higher-priority thread 7 rate-limiting a burst
+    # of FMOD commands in sub_003D4500 set its 5 ms sleep and got the freed id 0, then the main thread released id 0
+    # and thread 7 slept forever holding FMOD's lock. The call is replaced by a nop (its delay slot only sets a0).
+    { address = "0x3D3FEC", value = "0x00000000" },
+]

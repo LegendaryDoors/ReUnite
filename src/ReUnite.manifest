@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- ReUnite.exe's application manifest (merged with the linker's): the process's ANSI code page is UTF-8 (Windows 10 1903
+     and later), so every narrow string the program and the runtime use for a path (argv, getenv, std::filesystem::path's
+     string(), fopen, PCSX2's UTF-8 paths) holds any character: a disc image or a ReUnite folder whose name has letters
+     outside the system's code page, and the launcher's [Game] Iso, which config.ini keeps in UTF-8. -->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+    </windowsSettings>
+  </application>
+</assembly>

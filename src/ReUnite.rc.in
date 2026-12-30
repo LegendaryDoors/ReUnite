@@ -1,0 +1,5 @@
+// ReUnite.exe's Windows resources (CMake writes ReUnite.rc from this file with the icon's absolute path).
+// The application icon (assets/icon/reunite.ico, original art drawn by tools/launcher/icon.py). Its name is GLFW_ICON:
+// raylib's GLFW loads the icon of that name for its window class (win32_window.c), so the window and the taskbar
+// show it; Explorer shows the exe's first icon group, which is this one.
+GLFW_ICON ICON "@REUNITE_ICON@"

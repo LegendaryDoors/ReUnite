@@ -1,0 +1,33 @@
+# ps2_recomp config for SpongeBob SquarePants featuring Nicktoons: Globs of Doom (USA, SLUS-21818), as
+# games/toybots/recomp/toybots.toml. tools/generate.py --game globs stages a copy with absolute paths: input =
+# build/globs/SLUS_218.18 (extracted from your disc), output = generated/globs, ghidra_output relative to this folder,
+# and code_ranges from games/globs/game.json (CodeWarrior's one executable section holds code, VU microcode and data;
+# only those ranges are EE code:).
+[general]
+input = "../../../build/globs/SLUS_218.18"
+output = "../../../generated/globs"
+single_file_output = false
+output_worker_threads = 8
+# Function map exported from the game's Ghidra project (tools/ghidra_functions.py --game globs): Ghidra's function
+# starts, SDK functions included, each End cut at the next start; the missing ones created first
+# (tools/find_missing_starts.py --from-ghidra until it listed nothing).
+ghidra_output = "globs_functions.csv"
+# The map alone: the recompiler's own discovery, merged in, added 86 starts to it and none was a function (switch case
+# labels such as 0x1092B8, epilogue fragments, branch targets inside their function, values such as 0x1A0000 that
+# equal an address, one block after a return that nothing reaches); the map's pointer-only functions were created in
+# Ghidra.
+ghidra_map_merge = false
+patch_syscalls = false
+patch_cop0 = false
+patch_cache = false
+# The ELF has no symbols. SDK functions (globs_sdk.csv) get bound to runtime handlers by address at start-up, so
+# nothing is stubbed by name here.
+auto_stub_by_name = false
+# Tail jumps go through the dispatch table, so replacing a function at run time also catches those callers.
+direct_tail_calls = false
+skip = []
+stubs = []
+
+# No instruction patches yet.
+[patches]
+instructions = []
