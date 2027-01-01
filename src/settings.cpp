@@ -139,7 +139,8 @@ PS2X_SHOW_FPS=0
 # 148 a second at 240 on a fast desktop). Remove the # to keep everything on the game thread (tops out near 134).
 #PS2X_MTVU=0
 
-# PCSX2 patches (.pnach): files separated by ";". patch=1 lines are applied at every vblank.
+# Cheat files in PCSX2's format (.pnach), for this disc ({serial}): their names separated by ";", in this file's folder or
+# with their whole path. Changes to them, or to this line, count while the game runs; F4 reads them again at once.
 #PS2X_PNACH=
 
 # EE cycles charged per loop of the game's code (default 16, urban-reign-recomp's value; 32 was the runtime's old
@@ -285,6 +286,7 @@ MultitapPort2 = false
             {"gameplay", "menumouse", "REUNITE_MENU_POINTER"},
             {"gameplay", "buttonprompts", "REUNITE_BUTTON_PROMPTS"},
             {"gameplay", "levelselect", "REUNITE_LEVEL_SELECT"}, // a game's own (GameTexts::gameplaySettings)
+            {"gameplay", "extras", "REUNITE_EXTRAS"},            // the same
             {"video", "internalresolution", "PS2X_GS_SCALE"},
             {"video", "renderer", "PS2X_PCSX2_RENDERER"},
             {"video", "startmaximized", "REUNITE_START_MAXIMIZED"},

@@ -1636,7 +1636,7 @@ namespace reunite::launcher
             else
                 view.prompts = {{"PLAY", {"Enter"}, PromptAct::Play}, {"CHANGE", {"<", ">"}, PromptAct::Change}, {"QUIT", {"Esc"}, PromptAct::Quit}};
             // The PLAY page's hint shows only when a row must say something: HD TEXTURES (the pack, or how to install
-            // one), a setting the environment overrides, a disc dropped that cannot be used.
+            // one), EXTRAS (what they are), a setting the environment overrides, a disc dropped that cannot be used.
             view.hint = m_message;
             if (view.hint.empty() && settingSelected)
             {
@@ -1645,6 +1645,8 @@ namespace reunite::launcher
                     view.hint = overriddenLine(row);
                 else if (row.id == SettingId::HdTextures)
                     view.hint = playPackHint();
+                else if ((row.id == SettingId::Extras || row.id == SettingId::ExtrasOnOff) && m_game.extrasHelp)
+                    view.hint = m_game.extrasHelp;
             }
             return view;
         }

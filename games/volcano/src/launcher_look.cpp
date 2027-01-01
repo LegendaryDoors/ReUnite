@@ -854,9 +854,11 @@ void main()
         };
 
         // The PLAY page's settings (BUTTON PROMPTS among them: no HD texture packs for this game, and the Controls page's
-        // table is wider than Unite's; LEVEL SELECT: the game's developer level select, games/volcano/src/level_select.cpp).
+        // table is wider than Unite's; EXTRAS: the game's developer level select and the rest they left, games/volcano/src/extras.h).
         constexpr SettingId kPlaySettings[] = {SettingId::Resolution, SettingId::FrameRate,     SettingId::Widescreen,
-                                               SettingId::Fullscreen, SettingId::ButtonPrompts, SettingId::LevelSelect};
+                                               SettingId::Fullscreen, SettingId::ButtonPrompts, SettingId::Extras};
+        constexpr const char *kExtrasHelp = "Levels: Level Select on the main menu. All: the developers' sound player and test screen in "
+                                            "the game's Extras, and their console (the key left of 1), too.";
 
         // The game's own action map (Input_BuildActionMaps 0x109D58): the
         // left stick moves, Cross jumps, Circle and Square are melee and missile (the default control scheme), Triangle
@@ -880,7 +882,7 @@ void main()
 
     const launcher::Game &launcherGame()
     {
-        static const launcher::Game game{kDisc, kDiscTitle, kPlaySettings, {}, kActions, false, &makeLook};
+        static const launcher::Game game{kDisc, kDiscTitle, kPlaySettings, {}, kActions, false, &makeLook, kExtrasHelp};
         return game;
     }
 }

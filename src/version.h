@@ -4,5 +4,5 @@
 namespace reunite
 {
     // The release ZIP's name: tools/release.py reads it from here.
-    inline constexpr const char *kVersion = "1.0.0";
+    inline constexpr const char *kVersion = "1.1.0";
 }

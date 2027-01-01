@@ -118,7 +118,8 @@ namespace reunite::unite
                 m_paint.clouds();
                 m_paint.splash();
                 const int selected = page.selected;
-                const double step = 27.0 * kS;
+                // The window keeps the size of nine rows (the mockup's), so that the prompts stay on the page.
+                const double step = std::min(27.0, 243.0 / static_cast<double>(std::max<size_t>(page.rows.size(), 1u))) * kS;
                 const double x0 = 1150.0, x1 = 1820.0, y0 = 270.0;
                 const double y1 = y0 + 30.0 * kS + page.rows.size() * step + 4.0 * kS;
                 m_paint.window("ReUnite", x0, y0, x1, y1, 0.78); // small capitals: the font has no lower case
@@ -335,7 +336,9 @@ namespace reunite::unite
 
         // The PLAY page's settings and the one under the Controls table.
         constexpr SettingId kPlaySettings[] = {SettingId::Resolution, SettingId::FrameRate, SettingId::Widescreen,
-                                               SettingId::Fullscreen, SettingId::HdTextures};
+                                               SettingId::Fullscreen, SettingId::HdTextures, SettingId::ExtrasOnOff};
+        constexpr const char *kExtrasHelp = "Adds what the developers left in the game to its own Extras menu: a test level, a note, a "
+                                            "mode for filming, and the bonuses without other games' saves.";
         constexpr SettingId kControlsSettings[] = {SettingId::ButtonPrompts};
 
         // The game's own action map (DATA.ISO /DATA/OPTIONS/CONTROLS_PS2.INI): Move = left
@@ -363,7 +366,7 @@ namespace reunite::unite
 
     const launcher::Game &launcherGame()
     {
-        static const launcher::Game game{kUniteDisc, "Nicktoons Unite! (USA)", kPlaySettings, kControlsSettings, kActions, true, &makeLook};
+        static const launcher::Game game{kUniteDisc, "Nicktoons Unite! (USA)", kPlaySettings, kControlsSettings, kActions, true, &makeLook, kExtrasHelp};
         return game;
     }
 }

@@ -273,7 +273,8 @@ CONTROLS (keyboard and mouse; in every game WASD move, Space jump, Escape or Ret
 - Attack of the Toybots: left mouse button or J whack, right mouse button or K goo, E use, Control or C duck, F switch
   character. In a mech: hold the left mouse button to shoot goo at the cursor, right mouse button missile.
 - Globs of Doom: left mouse button or J attack, right mouse button or K gadget, Q gadget combo, E interact, arrow keys
-  switch character. F10 is the photo mode: WASD and the mouse (click first) fly the camera, E and Q up and down.
+  switch character. F10 is the photo mode: WASD and the mouse (click first) fly the camera, E and Q up and down. F2 opens
+  the Cheats page: nothing on it is saved, and everything is off again the next time you start.
 - In menus the mouse points and clicks; Return or Space confirms, Escape, Backspace or the right mouse button goes
   back.
 - Controllers (Xbox, PlayStation, Switch and others): the first controller is player 1, the second player 2, and so
@@ -292,13 +293,21 @@ YOUR FILES: the Unite, Volcano, Toybots and Globs folders
   controls.ini (the controls), memcards\\ (your saves), game_data\\ (the quick save state and caches) and last_run.log
   (send it with a bug report). If the folder cannot be written (for example under Program Files), they go to the same
   folder in %LOCALAPPDATA%\\ReUnite\\ instead.
-- To update, extract a newer release over this folder: your files are kept.
+- To update, extract the newer release and copy the Unite, Volcano, Toybots and Globs folders from the old one into it.
+- Cheat files made for PCSX2 (.pnach) work: put the file in the game's folder, open config.ini there and change
+  #PS2X_PNACH= to PS2X_PNACH=name-of-the-file.pnach.
 
 LEVEL SELECT AND EXTRAS
-- Battle for Volcano Island and Attack of the Toybots have a hidden developer level select: set LEVEL SELECT to ON on the
-  PLAY page, and the main menu gets a Level Select entry. Played without loading a saved game first, nothing is saved.
-- Globs of Doom has it too, and more: set EXTRAS to LEVELS for the level select, or to ALL for the developers' whole menu
-  (levels, a model viewer, all the movies) and their text console (the key left of 1 opens and closes it).
+What the developers left hidden in the games. Turn it on on each game's PLAY page.
+- Nicktoons Unite!: set EXTRAS to ON. The game's own Extras page then has Test World (a test level), Developers' Note,
+  Filming Mode and the Cross Save Bonuses without saves from other games.
+- Battle for Volcano Island: set EXTRAS to LEVELS for a Level Select entry on the main menu, or to ALL for the developers'
+  sound player and test screen on the game's Extras page too, and their text console (the key left of 1 opens and closes
+  it).
+- Attack of the Toybots: set LEVEL SELECT to ON for a Level Select entry on the main menu.
+- Globs of Doom: set EXTRAS to LEVELS for the level select, or to ALL for the developers' whole menu (levels, a model
+  viewer, all the movies) and their text console (the key left of 1).
+- Played from a level select without loading a saved game first, nothing is saved.
 
 HD TEXTURES (Nicktoons Unite!)
 - In the launcher, select HD TEXTURES and press Enter, then choose the pack's .zip file or folder (or drop it on the
@@ -404,7 +413,9 @@ def make_release(bin_dir: Path) -> int:
     shutil.copy2(ROOT / "LICENSE", out / "LICENSE.txt")
     (out / "licenses").mkdir()
     for target, candidates in LICENSE_FILES:
-        sources = [(bin_dir.parent / c[len("build/"):]) if c.startswith("build/") else ROOT / c for c in candidates]
+        # The libraries' sources lie next to the build's bin, also when --bin is another folder of finished programs.
+        builds = (bin_dir.parent, DEFAULT_BIN.parent)
+        sources = [s for c in candidates for s in ([b / c[len("build/"):] for b in builds] if c.startswith("build/") else [ROOT / c])]
         source = next((s for s in sources if s.is_file()), None)
         if source is None:
             sys.exit(f"licenses/{target}: none of {', '.join(str(s) for s in sources)} exists (build ReUnite first).")

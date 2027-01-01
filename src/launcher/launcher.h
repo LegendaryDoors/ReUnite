@@ -54,6 +54,7 @@ namespace reunite::launcher
         std::span<const ActionSpec> actions;         // the Controls table: the left column the first (n + 1) / 2
         bool texturePacks = false;                   // HD texture packs (its look draws the HD TEXTURES page)
         std::unique_ptr<Look> (*makeLook)() = nullptr;
+        const char *extrasHelp = nullptr;            // the hint on the PLAY page's EXTRAS row; nullptr: none
     };
 
     struct Outcome

@@ -2,6 +2,7 @@
 // (src/game_program.h); this file says which game it is and adds its own layer: the launcher, the enhancements (frame
 // rate, widescreen, menus by mouse, button prompts).
 #include "disc.h"
+#include "extras.h"
 #include "game_options.h"
 #include "game_program.h"
 #include "hle_bindings.h"
@@ -45,7 +46,16 @@ namespace
         // The button symbols as the player's keys while the keyboard and mouse are in use (src/button_glyphs.h,
         // games/unite/src/button_glyphs.cpp): the keycaps go to PCSX2's GS before it opens.
         reunite::options::installButtonPrompts(runtime);
+        // What the developers left in the game, on its own Extras page (REUNITE_EXTRAS, games/unite/src/extras.h).
+        reunite::unite::installExtras(runtime);
     }
+
+    // config.ini's [Gameplay] settings only this game has (games/unite/src/extras.cpp).
+    constexpr const char *kGameplaySettings =
+        "# Extras: 1 = the game's own Extras menu also has what its developers left in the game: a test level, a note to\n"
+        "# themselves, their mode for filming the game, and the Cross Save Bonuses without the other games' saves.\n"
+        "# 0 = the original menu (default).\n"
+        "Extras=0\n";
 
     // The launcher (src/launcher/launcher.h): the pages in the game's window, in its look (games/unite/src/launcher_look.h).
     bool runLauncher(const std::filesystem::path &dataDir, std::filesystem::path &iso)
@@ -142,6 +152,7 @@ int main(int argc, char *argv[])
 #endif
     game.defaultBindings = kDefaultBindings;
     game.controlsHelp = kControlsHelp;
+    game.gameplaySettings = kGameplaySettings;
     game.halfPixelOffsetSetting = kHalfPixelOffsetSetting;
     // Its fonts keep the GameCube version's button symbols (games/unite/src/button_glyphs.cpp).
     game.gameCubeButtons = true;

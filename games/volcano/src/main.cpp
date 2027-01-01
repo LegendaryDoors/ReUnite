@@ -3,6 +3,7 @@
 // the game's look (games/volcano/src/launcher_look.h), the frame-rate and widescreen options, the mouse in the menus and
 // the button prompts (games/volcano/src/game_options.h).
 #include "disc.h"
+#include "extras.h"
 #include "game_options.h"
 #include "game_program.h"
 #include "hle_bindings.h"
@@ -86,7 +87,8 @@ namespace
     constexpr const char *kGameplaySettings =
         "# Level select: 1 = the main menu has Level Select (the game's own developer level select: every act's levels\n"
         "# and the bonus levels, started straight away; without a loaded game, the game asks whether to continue without\n"
-        "# saving where it would autosave), 0 = the original main menu (default).\n"
+        "# saving where it would autosave). 2 = that, and what else the developers left in the game: their sound player and\n"
+        "# test screen in the game's own Extras menu, and their console on the key left of 1. 0 = the original menus (default).\n"
         "LevelSelect=0\n";
 
     // config.ini's half-pixel offset: off, PCSX2's default (its GameIndex lists none for this game). The game's
@@ -108,6 +110,8 @@ namespace
         reunite::volcano::installMenuPointer(runtime);
         reunite::volcano::installButtonPrompts(runtime);
         reunite::volcano::installLevelSelect(runtime);
+        reunite::volcano::installExtras(runtime);
+        reunite::volcano::installConsole(runtime);
         reunite::volcano::installUpscaleFixes(runtime);
     }
 

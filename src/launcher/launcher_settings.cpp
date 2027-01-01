@@ -907,6 +907,8 @@ namespace reunite::launcher
              "Adds Level Select to the main menu: play any level of the game straight away."},
             {SettingId::Extras, Page::Play, "EXTRAS", "Gameplay", "LevelSelect", "REUNITE_LEVEL_SELECT", true,
              "Levels: Level Select on the main menu. All: model and movie viewers and a console (the key left of 1) too."},
+            {SettingId::ExtrasOnOff, Page::Play, "EXTRAS", "Gameplay", "Extras", "REUNITE_EXTRAS", true,
+             "Adds what the developers left in the game to its Extras menu: a test level, a hidden note and more."},
         };
         constexpr const char *kNoTexturePackHelp = "No HD texture pack is installed. Press Enter to install one.";
 
@@ -941,6 +943,7 @@ namespace reunite::launcher
             case SettingId::HdTextures:
             case SettingId::FpsCounter:
             case SettingId::LevelSelect:
+            case SettingId::ExtrasOnOff:
                 return onOff();
             case SettingId::Extras:
                 return {{"0", "OFF"}, {"1", "LEVELS"}, {"2", "ALL"}};
@@ -1065,6 +1068,8 @@ namespace reunite::launcher
                 return firstIsOne(raw("Runtime", "PS2X_SHOW_FPS")) ? "1" : "0";
             case SettingId::LevelSelect: // the game layer: *v == '1'
                 return firstIsOne(raw("Gameplay", "LevelSelect")) ? "1" : "0";
+            case SettingId::ExtrasOnOff: // the game layer: *v == '1'
+                return firstIsOne(raw("Gameplay", "Extras")) ? "1" : "0";
             case SettingId::Extras: // the game layer: '1' or '2' first
             {
                 const std::string value = trim(raw("Gameplay", "LevelSelect"));

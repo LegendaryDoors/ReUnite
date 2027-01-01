@@ -128,7 +128,8 @@ namespace reunite::launcher
         FpsCounter,    // [Runtime] PS2X_SHOW_FPS
         ButtonPrompts, // [Gameplay] ButtonPrompts (REUNITE_BUTTON_PROMPTS)
         LevelSelect,   // [Gameplay] LevelSelect (REUNITE_LEVEL_SELECT): a game's own, for a game that has a level select
-    Extras,        // the same key for a game with more to show: 0 off, 1 its level select, 2 all its developers left
+        Extras,        // the same key for a game with more to show: 0 off, 1 its level select, 2 all its developers left
+        ExtrasOnOff,   // [Gameplay] Extras (REUNITE_EXTRAS), for a game whose own Extras menu gets what was left in it
     };
 
     // The PICTURE page's settings (the renderer's: every game's).

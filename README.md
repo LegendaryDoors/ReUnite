@@ -36,7 +36,9 @@ image (`.iso`).
 - **Level Select**: the hidden developer menus of Battle for Volcano Island, Attack of the Toybots and Globs of Doom,
   to play any level. (Nicktoons Unite! has its own.)
 - **Photo mode** (Globs of Doom): press F10 to stop the game and fly the camera.
-- **Extras** (Globs of Doom): a model viewer, all the movies and a text console its developers left in the game.
+- **Extras**: what the developers left hidden in Nicktoons Unite!, Battle for Volcano Island and Globs of Doom, such as a
+  test level, a sound player, a model viewer and text consoles.
+- **Cheats page** (Globs of Doom): press F2 while you play.
 - **Settings menu**: resolution, frame rate, controls and more, before the game starts.
 
 ## System requirements
@@ -67,6 +69,14 @@ No, for now only the USA versions work (SLUS-21284, SLUS-21469, SLUS-21605 and S
 
 **Do I need all four games?**
 No. Each one works on its own: play the ones you have.
+
+**How do I update to a new version?**
+Extract the new version, then copy the `Unite`, `Volcano`, `Toybots` and `Globs` folders from your old ReUnite folder into
+the new one. They hold your saves and settings.
+
+**Can I use cheat files made for PCSX2?**
+Yes, if they are for the same version of the game. Put the `.pnach` file in the game's folder (for example `Unite`), open
+`config.ini` there and change `#PS2X_PNACH=` to `PS2X_PNACH=name-of-the-file.pnach`.
 
 **How do I install an HD texture pack?**
 In the settings menu, select HD TEXTURES and press Enter, then choose the pack's .zip file or folder (or drop it on

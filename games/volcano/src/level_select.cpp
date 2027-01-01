@@ -106,7 +106,7 @@ namespace reunite::volcano
     void installLevelSelect(PS2Runtime &runtime)
     {
         const char *setting = std::getenv("REUNITE_LEVEL_SELECT");
-        if (!setting || *setting != '1')
+        if (!setting || (*setting != '1' && *setting != '2')) // 2: the developers' other leavings too (extras.h)
             return;
         g_listStyles = runtime.lookupFunction(kListStyles);
         g_mainMenuSelect = runtime.lookupFunction(kMainMenuSelect);

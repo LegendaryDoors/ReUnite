@@ -4,6 +4,7 @@
 // menus, the button symbols of the device in use and the developer level select (games/globs/src/game_options.h);
 // and its launcher (launcher_look.h).
 #include "disc.h"
+#include "cheats.h"
 #include "extras.h"
 #include "game_options.h"
 #include "game_program.h"
@@ -85,7 +86,8 @@ namespace
         "#     WASD move, the wheel scrolls. On the title: Return, Space or the left button = Start.\n"
         "#     Escape or Return skips a level's movies and scenes.\n"
         "#   Photo mode: F10 (or L3 and R3 together) in play. Move as in play, look with the arrow keys, the right stick or\n"
-        "#     the mouse (click first), E and Q up and down, Shift faster, F10 again to go on.\n";
+        "#     the mouse (click first), E and Q up and down, Shift faster, F10 again to go on.\n"
+        "#   Cheats: F2 opens their page over the game, F2 again closes it.\n";
 
     void installGameLayer(PS2Runtime &runtime)
     {
@@ -98,6 +100,7 @@ namespace
         reunite::globs::installExtras(runtime);
         reunite::globs::installConsole(runtime);
         reunite::globs::installPhotoMode(runtime);
+        reunite::globs::installCheats(runtime);
     }
 
     // config.ini's [Gameplay] settings only this game has (games/globs/src/level_select.cpp).
@@ -138,6 +141,7 @@ int main(int argc, char *argv[])
     game.installGameLayer = &installGameLayer;
     game.defaultBindings = kDefaultBindings;
     game.controlsHelp = kControlsHelp;
+    game.fifoCommand = &reunite::globs::cheatCommand;
     game.gameplaySettings = kGameplaySettings;
     // No GameCube version (it came out on the PS2, the Wii and the DS), no GameCube button symbols: a GameCube pad gets
     // the PlayStation ones.

@@ -1,3 +1,4 @@
+// Modified by ReUnite (2026-12-31): F2 opens no empty menu; the window is taller.
 #include "runtime/ps2_game_menu.h"
 
 #include "ps2_host_backend.h"
@@ -50,7 +51,7 @@ namespace ps2x::menu
         {
             std::lock_guard<std::mutex> lock(g_mutex);
             int open = 1;
-            if (ui->begin_window(g_title.c_str(), &open, 760.0f, 540.0f))
+            if (ui->begin_window(g_title.c_str(), &open, 760.0f, 660.0f))
             {
                 if (!g_hint.empty())
                     ui->text_disabled(g_hint.c_str());
@@ -163,7 +164,14 @@ namespace ps2x::menu
         if (!enabled() || !GSPcsx2Backend::Active())
             return;
         if (IsKeyPressed(KEY_F2))
-            setOpen(!isOpen());
+        {
+            // A game without panels has no menu (ReUnite): the key does nothing.
+            std::unique_lock<std::mutex> lock(g_mutex);
+            const bool any = !g_panels.empty() || !g_empty.empty();
+            lock.unlock();
+            if (isOpen() || any)
+                setOpen(!isOpen());
+        }
         else if (g_closedByWindow.exchange(false, std::memory_order_relaxed) && isOpen())
             setOpen(false);
         if (isOpen())

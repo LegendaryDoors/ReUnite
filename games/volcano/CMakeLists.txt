@@ -22,7 +22,7 @@ endif()
 
 reunite_game_program(Volcano volcano "${gen}" src/main.cpp src/hle_bindings.cpp src/game_state.cpp src/game_options.cpp
                      src/widescreen.cpp src/menu_pointer.cpp src/button_glyphs.cpp src/level_select.cpp
-                     src/upscale_fixes.cpp)
+                     src/upscale_fixes.cpp src/extras.cpp src/console.cpp)
 # The launcher (src/launcher), shown in the game's window before the game, in the game's look.
 reunite_launcher(Volcano src/launcher_look.cpp)
 # Its slot in the front door (ReUnite.exe, src/frontdoor/game_entry.h): its logo from the player's disc, PLAY starts it.

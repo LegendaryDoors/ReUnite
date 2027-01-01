@@ -32,6 +32,7 @@
 #include <cstdlib>
 #include <exception>
 #include <filesystem>
+#include <fstream>
 #include <iterator>
 #include <mutex>
 #include <string>
@@ -160,6 +161,31 @@ namespace reunite
             _MM_SET_ROUNDING_MODE(_MM_ROUND_TOWARD_ZERO);
             _MM_SET_FLUSH_ZERO_MODE(_MM_FLUSH_ZERO_ON);
             _MM_SET_DENORMALS_ZERO_MODE(_MM_DENORMALS_ZERO_ON);
+        }
+
+        // The cheat files in use (config.ini [Runtime] PS2X_PNACH, or that variable set outside): names without a folder lie in
+        // the data folder, next to config.ini, which is read again each time (ps2x::pnach::watch).
+        std::vector<std::string> cheatFiles(const std::filesystem::path &dataDir)
+        {
+            constexpr const char *kVariable = "PS2X_PNACH";
+            std::string value;
+            if (settings::overriddenByEnvironment(kVariable))
+            {
+                const char *set = std::getenv(kVariable);
+                value = set ? set : "";
+            }
+            else if (std::ifstream file(dataDir / "config.ini", std::ios::binary); file)
+            {
+                const std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+                for (const auto &[variable, given] : settings::configVariables(text))
+                    if (variable == kVariable && value.empty())
+                        value = given;
+            }
+            std::vector<std::string> files = ps2x::pnach::filesOf(value);
+            for (std::string &name : files)
+                if (const std::filesystem::path path(name); path.is_relative())
+                    name = (dataDir / path).string();
+            return files;
         }
 
         // The guest's entry function, wrapped so the EE FPU mode is set on the thread that runs the game.
@@ -597,6 +623,12 @@ namespace reunite
             // Before run(): the program registry has no lock.
             if (game.registerVu1Programs)
                 game.registerVu1Programs();
+
+            // Cheat files: the lines for the start now, the others at every vblank (EeScheduler); a changed file or list is
+            // taken over while the game runs.
+            if (ps2x::pnach::load(cheatFiles(dataDir)) != 0u)
+                ps2x::pnach::applyOnce(runtime.memory().getRDRAM());
+            ps2x::pnach::watch([dataDir]() { return cheatFiles(dataDir); });
 
             const uint32_t entry = runtime.cpu().pc;
             g_guestEntry = runtime.lookupFunction(entry);

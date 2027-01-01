@@ -23,7 +23,7 @@ endif()
 # --- Unite.exe -----------------------------------------------------------------------------------------------------
 reunite_game_program(Unite unite "${gen}"
     src/main.cpp src/hle_bindings.cpp src/game_options.cpp src/game_state.cpp src/menu_pointer.cpp
-    src/button_glyphs.cpp src/widescreen.cpp)
+    src/button_glyphs.cpp src/widescreen.cpp src/extras.cpp)
 # Its button prompts' description is games/unite/src/button_glyphs.cpp (the shared drawing and the art: the root
 # CMakeLists.txt).
 # The launcher (src/launcher), shown in the game's window before the game, in the game's look.

@@ -1,3 +1,4 @@
+// Modified by ReUnite (2026-12-31): load() and filesOf() in the place of loadFromEnvironment(): the port says which files.
 #pragma once
 
 #include <cstdint>
@@ -10,7 +11,7 @@
 // extended: the CodeBreaker codes PCSX2 runs (0/1/2 writes, 3 increment/decrement, 4 serial write, 5 copy,
 // 6 pointer write, 7 OR/AND/XOR, D and E conditionals), in file order with PCSX2's line state.
 //
-// PS2X_PNACH=<file>[;<file>...] lists the enabled files (config.ini [Mods] or [Runtime]); "none" turns it off.
+// PS2X_PNACH=<file>[;<file>...] lists the enabled files (config.ini [Runtime]); "none" turns it off.
 // While the game runs the list and the files are watched (watch()); a change reloads them at once
 // (PS2X_PNACH_RELOAD=0 turns this off). F4 reloads by hand.
 namespace ps2x::pnach
@@ -23,8 +24,10 @@ namespace ps2x::pnach
         uint64_t value = 0u;
     };
 
-    // Loads the files listed in PS2X_PNACH (once; later calls return the cached count). Returns the patches loaded.
-    size_t loadFromEnvironment();
+    // The files a PS2X_PNACH value lists (separated by ";", with or without quotes; none for "none" and "0").
+    std::vector<std::string> filesOf(const std::string &value);
+    // Loads these files, before the game starts. Returns the patches loaded.
+    size_t load(const std::vector<std::string> &files);
     // Loads one file and adds its patches. Returns how many it added; unsupported lines are logged.
     size_t loadFile(const std::string &path);
     void clear();

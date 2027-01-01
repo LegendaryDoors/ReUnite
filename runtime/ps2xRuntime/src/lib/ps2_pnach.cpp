@@ -1,3 +1,4 @@
+// Modified by ReUnite (2026-12-31): see runtime/ps2_pnach.h.
 #include "runtime/ps2_pnach.h"
 
 #include <algorithm>
@@ -25,7 +26,6 @@ namespace ps2x::pnach
         std::mutex g_mutex;
         std::shared_ptr<const List> g_list = std::make_shared<List>();
         List g_loading; // loadFile() target before the list is published
-        bool g_loaded = false;
         std::atomic<bool> g_onceAfterReload{false};
         std::atomic<bool> g_reloadRequested{false};
         std::atomic<uint64_t> g_writes{0u};
@@ -390,25 +390,6 @@ namespace ps2x::pnach
             return list;
         }
 
-        std::vector<std::string> environmentFiles()
-        {
-            std::vector<std::string> files;
-            const char *value = std::getenv("PS2X_PNACH");
-            if (!value || !*value || std::strcmp(value, "none") == 0 || std::strcmp(value, "0") == 0)
-                return files;
-            std::stringstream list(value);
-            std::string path;
-            while (std::getline(list, path, ';'))
-            {
-                path = trim(path);
-                if (path.size() >= 2u && path.front() == '"' && path.back() == '"')
-                    path = path.substr(1u, path.size() - 2u);
-                if (!path.empty())
-                    files.push_back(path);
-            }
-            return files;
-        }
-
         // The file list plus each file's time stamp: a reload is due when this changes.
         std::string signature(const std::vector<std::string> &files)
         {
@@ -437,13 +418,27 @@ namespace ps2x::pnach
         return added;
     }
 
-    size_t loadFromEnvironment()
+    std::vector<std::string> filesOf(const std::string &value)
     {
-        if (g_loaded)
-            return current()->size();
-        g_loaded = true;
-        for (const std::string &path : environmentFiles())
-            (void)loadInto(g_loading, path);
+        std::vector<std::string> files;
+        if (value == "none" || value == "0")
+            return files;
+        std::stringstream list(value);
+        std::string path;
+        while (std::getline(list, path, ';'))
+        {
+            path = trim(path);
+            if (path.size() >= 2u && path.front() == '"' && path.back() == '"')
+                path = path.substr(1u, path.size() - 2u);
+            if (!path.empty())
+                files.push_back(path);
+        }
+        return files;
+    }
+
+    size_t load(const std::vector<std::string> &files)
+    {
+        g_loading = loadAll(files);
         publish(g_loading);
         return g_loading.size();
     }

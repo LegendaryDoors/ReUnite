@@ -21,7 +21,9 @@ endif()
 
 reunite_game_program(Globs globs "${gen}" src/main.cpp src/hle_bindings.cpp src/game_state.cpp src/game_options.cpp src/widescreen.cpp
                      src/menu_pointer.cpp src/button_glyphs.cpp src/level_select.cpp
-                     src/extras.cpp src/console.cpp src/photo_mode.cpp)
+                     src/extras.cpp src/console.cpp src/photo_mode.cpp src/cheats.cpp)
+# The Cheats page draws with the GS DLL's interface table.
+target_link_libraries(Globs PRIVATE pcsx2gs_api)
 # The launcher (src/launcher), shown in the game's window before the game, in the game's look.
 reunite_launcher(Globs src/launcher_look.cpp src/title_logo.cpp)
 # Its slot in the front door (ReUnite.exe, src/frontdoor/game_entry.h): its logo from the player's disc, PLAY starts it.
